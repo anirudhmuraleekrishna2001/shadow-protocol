@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+  <meta name="theme-color" content="#101827"/>
+  <meta name="description" content="Shadow Protocol – a playable top-down stealth prototype about moving pole shadows and intelligent guards."/>
+  <title>SHADOW PROTOCOL — Playable Stealth Prototype</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">◈</span><span><strong>SHADOW<span class="brand-accent">PROTOCOL</span></strong><small>STEALTH SHOOTER · PROTOTYPE 01</small></span></div>
+      <div class="top-actions"><span class="tag">SINGLE-PLAYER · BROWSER</span><button id="soundButton" class="icon-button" title="Toggle sound" aria-label="Toggle sound">♪ OFF</button><button id="helpButton" class="icon-button" title="Controls" aria-label="Show controls">?</button></div>
+    </header>
+    <section class="frame" aria-label="Playable Shadow Protocol game">
+      <canvas id="game" width="1200" height="720" aria-label="Top-down stealth arena with rotating lights and pole shadows"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-card status"><div class="eyebrow">VISIBILITY</div><div class="status-line"><span class="status-dot" id="visDot"></span><b id="visLabel">HIDDEN</b></div><div class="tiny" id="visHelp">Enemies cannot see you</div></div>
+        <div class="hud-card objective"><div class="eyebrow" id="missionName">OPERATION BLACKOUT</div><b id="objectiveText">ELIMINATE 3 GUARDS</b><div class="tiny">Then reach the extraction marker</div></div>
+        <div class="hud-card right"><div class="eyebrow">ARMOR</div><div class="hearts" id="hearts">♥ ♥ ♥ ♥</div><div class="tiny" id="timer">00:00</div></div>
+      </div>
+      <div class="toaster" id="toast" role="status"></div>
+      <div class="prompt" id="takedownPrompt" hidden>PRESS <kbd>E</kbd> — SILENT TAKEDOWN</div>
+      <div class="touch-dash" id="dashButton" hidden><button aria-label="Dash">DASH</button></div>
+      <div class="overlay" id="overlay">
+        <div class="panel" id="panel">
+          <div class="panel-kicker">◈ EXPERIMENTAL STEALTH PROTOTYPE</div>
+          <h1>HIDE IN<br/><em>PLAIN SHADOW.</em></h1>
+          <p class="lead">The light is moving. The guards are watching. The shadows are your only cover.</p>
+          <div class="rules">
+            <div><span class="rule-icon green">●</span><span><b>BLACK SHADOW = HIDDEN</b><small>Your character stays visible to you, not to enemies.</small></span></div>
+            <div><span class="rule-icon gold">✦</span><span><b>PALE / YELLOW FLOOR = EXPOSED</b><small>Guards can detect and attack you when in sight.</small></span></div>
+            <div><span class="rule-icon red">◎</span><span><b>BREAK LINE OF SIGHT</b><small>Guards shoot your last seen position. Move after hiding.</small></span></div>
+          </div>
+          <div class="buttons"><button id="startButton" class="primary">START OPERATION <span>↗</span></button><button id="dailyButton" class="secondary">DAILY PATROL <span id="dailyLock">· LOCKED</span></button></div>
+          <p class="controls-line">WASD / ARROWS move · MOUSE aim · CLICK / SPACE shoot · E silent takedown · P pause</p>
+          <div class="progress-line" id="progressLine">Complete Operation 01 to unlock Ghost Dash and Daily Patrol.</div>
+        </div>
+      </div>
+      <div class="bottom-hint" id="bottomHint"><span><b>WASD</b> MOVE</span><span><b>CLICK</b> SHOOT</span><span><b>E</b> TAKEDOWN</span><span><b>P</b> PAUSE</span><span id="dashHint" hidden><b>SHIFT</b> DASH</span></div>
+    </section>
+    <footer class="footer"><div><span class="pill-dot"></span> Prototype · based on your pole-and-orbiting-light concept</div><div>Tip: stay in the black shadow cones; move once a guard loses you.</div></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
